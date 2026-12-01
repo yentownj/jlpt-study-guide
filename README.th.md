@@ -1,10 +1,22 @@
 🌐 [English](README.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
+![JLPT Levels](https://img.shields.io/badge/JLPT-N5--N1-244bc4) ![Past Papers](https://img.shields.io/badge/Past%20Papers-117%20Exams-305c48) ![Languages](https://img.shields.io/badge/Languages-8%20UI%20Languages-blue)
+
 # คู่มือเตรียมสอบวัดระดับภาษาญี่ปุ่น JLPT และคลังข้อสอบ (N5–N1)
 
 สรุปเกณฑ์คะแนนผ่านทางการ เวลาสอบล่าสุด (อัปเดตปี 2020/2022) และแหล่งฝึกทำข้อสอบ **JLPT (สอบวัดระดับภาษาญี่ปุ่น)** ฟรี
 
 > 🌐 **คลังข้อสอบและไฟล์เสียงออนไลน์:** [JCode คลังข้อสอบ JLPT (N5–N1)](https://jlpt.toolyoyo.com/?lang=th) — ดูภาพข้อสอบต้นฉบับและฟังไฟล์เสียงตั้งแต่ปี 2010 ฟรีถาวร พร้อมข้อสอบจำลองแบบโต้ตอบฟรีระดับละ 1 ชุด (ตรวจคะแนนอัตโนมัติ + คำอธิบาย)
+
+---
+
+## 0. สารบัญข้อสอบจริง 117 ชุด & ตารางบันทึกการฝึกทำ
+
+- 📋 **[สารบัญข้อสอบจริง 117 ชุด (`EXAMS.md`)](EXAMS.md)** — ดูภาพข้อสอบต้นฉบับและฟังไฟล์เสียง N1–N5 ตั้งแต่ปี 2010 ได้**ฟรีถาวร**
+- 📥 **[ดาวน์โหลดตารางติดตามผล (`study-tracker.csv`)](study-tracker.csv)** — นำเข้า **Excel / Notion / Google Sheets** ได้ทันที
+- 🆓 **ทดลองทำข้อสอบจำลองแบบโต้ตอบฟรีระดับละ 1 ชุด:**
+  - [N1 (2010-07)](https://jlpt.toolyoyo.com/exam/N1-2010-07?lang=th) · [N2 (2010-07)](https://jlpt.toolyoyo.com/exam/N2-2010-07?lang=th) · [N3 (2010-07)](https://jlpt.toolyoyo.com/exam/N3-2010-07?lang=th) · [N4 (2010)](https://jlpt.toolyoyo.com/exam/N4-2010-00?lang=th) · [N5 (2010)](https://jlpt.toolyoyo.com/exam/N5-2010-00?lang=th)
+- ✨ **สิทธิพิเศษบัญชีฟรี:** เข้าสู่ระบบที่ [JCode คลังข้อสอบ JLPT](https://jlpt.toolyoyo.com/?lang=th) เพื่อตั้งระดับเป้าหมาย ดูเวลานับถอยหลังวันสอบ และซิงก์สมุดข้อผิดพลาดบนคลาวด์
 
 ---
 

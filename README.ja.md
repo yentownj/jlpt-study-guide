@@ -1,10 +1,22 @@
 🌐 [English](README.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
+![JLPT Levels](https://img.shields.io/badge/JLPT-N5--N1-244bc4) ![Past Papers](https://img.shields.io/badge/Past%20Papers-117%20Exams-305c48) ![Languages](https://img.shields.io/badge/Languages-8%20UI%20Languages-blue)
+
 # JLPT 日本語能力試験 対策ガイド・過去問リファレンス（N5–N1）
 
 **JLPT 日本語能力試験** の公式合格点・2020年/2022年改定後の試験時間・地域別の開始時刻・無料学習リソースをまとめたリファレンスです。
 
 > 🌐 **オンライン過去問・リスニング音声：** [JCode JLPT 過去問バンク（N5–N1）](https://jlpt.toolyoyo.com/?lang=ja) — 2010年以降の問題冊子画像とリスニング音声を無料で閲覧・再生可能。各レベル1回分の無料インタラクティブ模擬試験（自動採点・解説付き）も利用できます。
+
+---
+
+## 0. 全117回 過去問ダイレクト索引 & 学習トラッカー
+
+- 📋 **[全117回 過去問ダイレクト一覧（`EXAMS.md`）](EXAMS.md)** — N1〜N5（2010年〜）の問題冊子画像とリスニング音声を**完全無料**で閲覧・再生できます。
+- 📥 **[学習トラッカーをダウンロード（`study-tracker.csv`）](study-tracker.csv)** — **Excel / Notion / Google スプレッドシート**にそのまま取り込める進捗管理表です。
+- 🆓 **各レベル1回分の無料インタラクティブ模擬試験（タイマー・自動採点・解説付き）：**
+  - [N1 (2010-07)](https://jlpt.toolyoyo.com/exam/N1-2010-07?lang=ja) · [N2 (2010-07)](https://jlpt.toolyoyo.com/exam/N2-2010-07?lang=ja) · [N3 (2010-07)](https://jlpt.toolyoyo.com/exam/N3-2010-07?lang=ja) · [N4 (2010)](https://jlpt.toolyoyo.com/exam/N4-2010-00?lang=ja) · [N5 (2010)](https://jlpt.toolyoyo.com/exam/N5-2010-00?lang=ja)
+- ✨ **無料アカウント特典：** [JCode JLPT 過去問バンク](https://jlpt.toolyoyo.com/?lang=ja) にログインすると、目標レベル別の現地開始時刻カウントダウン、完了チェック、間違いノート同期が使えます。全117回の自動採点・解説もいつでもアンロック可能です。
 
 ---
 

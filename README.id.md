@@ -1,10 +1,22 @@
 🌐 [English](README.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
+![JLPT Levels](https://img.shields.io/badge/JLPT-N5--N1-244bc4) ![Past Papers](https://img.shields.io/badge/Past%20Papers-117%20Exams-305c48) ![Languages](https://img.shields.io/badge/Languages-8%20UI%20Languages-blue)
+
 # Panduan Belajar & Referensi Soal JLPT (N5–N1)
 
 Referensi praktis untuk **Ujian Kemampuan Bahasa Jepang (JLPT / 日本語能力試験)** mencakup batas kelulusan resmi, durasi sesi terbaru (revisi 2020/2022), jadwal ujian regional, dan sumber latihan gratis.
 
 > 🌐 **Arsip Soal & Audio Listening Online:** [JCode Bank Soal JLPT (N5–N1)](https://jlpt.toolyoyo.com/?lang=id) — Lihat pindaian lembar soal asli dan dengarkan audio listening sejak tahun 2010 secara gratis, ditambah 1 simulasi ujian interaktif gratis per level dengan penilaian otomatis dan pembahasan.
+
+---
+
+## 0. Indeks 117 Soal Asli & Pelacak Belajar
+
+- 📋 **[Indeks Langsung 117 Paket Soal (`EXAMS.md`)](EXAMS.md)** — Akses pindaian lembar soal asli dan audio N1–N5 sejak 2010 secara **gratis selamanya**.
+- 📥 **[Unduh Pelacak Belajar (`study-tracker.csv`)](study-tracker.csv)** — Siap impor ke **Excel / Notion / Google Sheets** lengkap dengan tautan langsung tiap ujian.
+- 🆓 **Gratis 1 Simulasi Interaktif Berwaktu per Level:**
+  - [N1 (2010-07)](https://jlpt.toolyoyo.com/exam/N1-2010-07?lang=id) · [N2 (2010-07)](https://jlpt.toolyoyo.com/exam/N2-2010-07?lang=id) · [N3 (2010-07)](https://jlpt.toolyoyo.com/exam/N3-2010-07?lang=id) · [N4 (2010)](https://jlpt.toolyoyo.com/exam/N4-2010-00?lang=id) · [N5 (2010)](https://jlpt.toolyoyo.com/exam/N5-2010-00?lang=id)
+- ✨ **Keuntungan Akun Gratis:** Masuk di [JCode Bank Soal JLPT](https://jlpt.toolyoyo.com/?lang=id) untuk mengatur target level, melihat hitung mundur ujian sesuai zona waktu lokal, dan menyinkronkan catatan soal salah.
 
 ---
 

@@ -1,10 +1,22 @@
 🌐 [English](README.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
+![JLPT Levels](https://img.shields.io/badge/JLPT-N5--N1-244bc4) ![Past Papers](https://img.shields.io/badge/Past%20Papers-117%20Exams-305c48) ![Languages](https://img.shields.io/badge/Languages-8%20UI%20Languages-blue)
+
 # JLPT Study Guide & Past Paper Reference (N5–N1)
 
 A practical reference guide for the **Japanese-Language Proficiency Test (JLPT / 日本語能力試験)**, covering official passing scores, updated section timings, regional exam start clocks, and free study resources.
 
 > 🌐 **Online Past Papers & Listening Archive:** [JCode JLPT Past Papers (N5–N1)](https://jlpt.toolyoyo.com/?lang=en) — Browse 2010–present original exam page scans and listening audio for free, plus 1 free interactive timed mock exam per level with auto-grading and explanations.
+
+---
+
+## 0. Quick Start: Full 117-Exam Index & Study Tracker
+
+- 📋 **[Full 117 Past Papers Direct Index (`EXAMS.md`)](EXAMS.md)** — Click directly into any N1–N5 exam (2010–present) for **free original scans & listening audio**.
+- 📥 **[Download Study Tracker (`study-tracker.csv`)](study-tracker.csv)** — Import all 117 exams into **Notion, Excel, or Google Sheets** with pre-filled direct links, target pass marks, and review columns.
+- 🆓 **Try 1 Full Interactive Timed Mock per Level Free:**
+  - [N1 (2010-07)](https://jlpt.toolyoyo.com/exam/N1-2010-07?lang=en) · [N2 (2010-07)](https://jlpt.toolyoyo.com/exam/N2-2010-07?lang=en) · [N3 (2010-07)](https://jlpt.toolyoyo.com/exam/N3-2010-07?lang=en) · [N4 (2010)](https://jlpt.toolyoyo.com/exam/N4-2010-00?lang=en) · [N5 (2010)](https://jlpt.toolyoyo.com/exam/N5-2010-00?lang=en)
+- ✨ **Free Account Perks:** [Sign in on JCode JLPT](https://jlpt.toolyoyo.com/?lang=en) to set your **target JLPT level** (for a region-accurate exam countdown), track completed exams with checkmarks, and sync your wrong-question notebook across devices. Upgrade anytime to unlock interactive grading & explanations for all 117 papers.
 
 ---
 
