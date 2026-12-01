@@ -1,8 +1,10 @@
+🌐 [English](README.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
+
 # JLPT Study Guide & Past Paper Reference (N5–N1)
 
-A practical reference guide for the **Japanese-Language Proficiency Test (JLPT / 日本語能力試験 / 日本语能力测试)**, covering official passing scores, updated section timings, regional exam start clocks, and free study resources.
+A practical reference guide for the **Japanese-Language Proficiency Test (JLPT / 日本語能力試験)**, covering official passing scores, updated section timings, regional exam start clocks, and free study resources.
 
-> 🌐 **Online Past Papers & Listening Archive:** [JCode JLPT Past Papers (N5–N1)](https://jlpt.toolyoyo.com/) — Browse 2010–present original exam page scans and listening audio for free, plus 1 free interactive timed mock exam per level with auto-grading and explanations.
+> 🌐 **Online Past Papers & Listening Archive:** [JCode JLPT Past Papers (N5–N1)](https://jlpt.toolyoyo.com/?lang=en) — Browse 2010–present original exam page scans and listening audio for free, plus 1 free interactive timed mock exam per level with auto-grading and explanations.
 
 ---
 
@@ -51,8 +53,8 @@ Exam start times vary by region and level:
 - **Official JLPT Website (JEES / Japan Foundation):** https://www.jlpt.jp/ (official sample questions & rules)
 - **Mainland China Registration (NEEA):** https://jlpt.neea.edu.cn/
 - **Taiwan Registration (LTTC):** https://www.jlpt.tw/
-- **Online Past Papers & Audio Archive:** [JCode JLPT Past Papers (jlpt.toolyoyo.com)](https://jlpt.toolyoyo.com/)
+- **Online Past Papers & Audio Archive:** [JCode JLPT Past Papers (jlpt.toolyoyo.com)](https://jlpt.toolyoyo.com/?lang=en)
   - Free original exam page scans & listening audio (N5–N1, 2010–present)
   - 1 free interactive mock exam per level with official section timers & instant grading
   - Supports 8 UI languages (English, 简体中文, 繁體中文, 日本語, 한국어, Tiếng Việt, ภาษาไทย, Bahasa Indonesia)
-  - Level hubs: [N1](https://jlpt.toolyoyo.com/level/N1) · [N2](https://jlpt.toolyoyo.com/level/N2) · [N3](https://jlpt.toolyoyo.com/level/N3) · [N4](https://jlpt.toolyoyo.com/level/N4) · [N5](https://jlpt.toolyoyo.com/level/N5)
+  - Level hubs: [N1](https://jlpt.toolyoyo.com/level/N1?lang=en) · [N2](https://jlpt.toolyoyo.com/level/N2?lang=en) · [N3](https://jlpt.toolyoyo.com/level/N3?lang=en) · [N4](https://jlpt.toolyoyo.com/level/N4?lang=en) · [N5](https://jlpt.toolyoyo.com/level/N5?lang=en)
