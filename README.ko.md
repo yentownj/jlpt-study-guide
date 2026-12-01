@@ -12,6 +12,7 @@
 
 ## 0. 117회 기출문제 바로가기 & 학습 트래커
 
+- 🗺️ **[시험 전 30일·14일 스프린트 로드맵 (`ROADMAP.md`)](ROADMAP.md)** — 일일 학습 계획 및 [Discussions](https://github.com/yentownj/jlpt-study-guide/discussions).
 - 📋 **[전체 117회 기출문제 목록 (`EXAMS.md`)](EXAMS.md)** — N1–N5(2010년 이후) 시험지 원본 이미지와 듣기 음원을 **영구 무료**로 이용할 수 있습니다.
 - 📥 **[학습 트래커 다운로드 (`study-tracker.csv`)](study-tracker.csv)** — **Excel / Notion / Google Sheets**에 바로 가져와 점수 및 오답을 기록할 수 있습니다.
 - 🆓 **급수별 1회 무료 인터랙티브 모의고사 (타이머·자동 채점·해설 포함):**

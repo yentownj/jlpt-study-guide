@@ -12,6 +12,7 @@
 
 ## 0. 117 套历年真题直达目录 & 刷题打卡表
 
+- 🗺️ **[考前 30 天 / 14 天冲刺路线图（`ROADMAP.md`）](ROADMAP.md)** — 每日刷题清单与 [Discussions 备考打卡区](https://github.com/yentownj/jlpt-study-guide/discussions)。
 - 📋 **[117 套历年真题直达索引（`EXAMS.md`）](EXAMS.md)** — 按 N1–N5 列出 2010 年至今全部试卷，**原卷扫描页图与原声听力永久免费浏览和收听**。
 - 📥 **[下载刷题进度与复盘表（`study-tracker.csv`）](study-tracker.csv)** — 可直接导入 **Excel / Notion / Google Sheets**，内置每套试卷直达链接、180 分制合格记录与错题复盘栏。
 - 🆓 **每个级别免费体验 1 套完整交互模考（含分节倒计时、自动判分与逐题解析）：**

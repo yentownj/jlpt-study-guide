@@ -12,6 +12,7 @@ A practical reference guide for the **Japanese-Language Proficiency Test (JLPT /
 
 ## 0. Quick Start: Full 117-Exam Index & Study Tracker
 
+- 🗺️ **[30-Day & 14-Day Sprint Roadmap (`ROADMAP.md`)](ROADMAP.md)** — Daily past-paper practice plan & check-in [Discussions](https://github.com/yentownj/jlpt-study-guide/discussions).
 - 📋 **[Full 117 Past Papers Direct Index (`EXAMS.md`)](EXAMS.md)** — Click directly into any N1–N5 exam (2010–present) for **free original scans & listening audio**.
 - 📥 **[Download Study Tracker (`study-tracker.csv`)](study-tracker.csv)** — Import all 117 exams into **Notion, Excel, or Google Sheets** with pre-filled direct links, target pass marks, and review columns.
 - 🆓 **Try 1 Full Interactive Timed Mock per Level Free:**

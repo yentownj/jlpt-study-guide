@@ -12,6 +12,7 @@
 
 ## 0. 全117回 過去問ダイレクト索引 & 学習トラッカー
 
+- 🗺️ **[直前30日・14日スプリント学習ロードマップ（`ROADMAP.md`）](ROADMAP.md)** — 学習計画と [Discussions](https://github.com/yentownj/jlpt-study-guide/discussions)。
 - 📋 **[全117回 過去問ダイレクト一覧（`EXAMS.md`）](EXAMS.md)** — N1〜N5（2010年〜）の問題冊子画像とリスニング音声を**完全無料**で閲覧・再生できます。
 - 📥 **[学習トラッカーをダウンロード（`study-tracker.csv`）](study-tracker.csv)** — **Excel / Notion / Google スプレッドシート**にそのまま取り込める進捗管理表です。
 - 🆓 **各レベル1回分の無料インタラクティブ模擬試験（タイマー・自動採点・解説付き）：**
