@@ -21,7 +21,7 @@ An open-source, offline-first **JLPT (N5–N1)** study web app — the free core
 2. **JLPT Exam Countdown (N5–N1):** Timezone-aware countdown to the next July / December JLPT exam.
 3. **250 Original Practice Questions (50 per level N5–N1):** Instant right/wrong grading and Daily 10 warm-up streak tracking. *(Detailed explanations are exclusive to `https://jlpt.toolyoyo.com`.)*
 4. **Local Mistake Review:** Wrong answers are automatically saved in your browser (`localStorage`) for offline retry.
-5. **Custom JSON Quiz Importer:** Teachers and learners can import their own `.json` question sets (`sample-custom-quiz.json` included).
+5. **AI Practice Generator (No Coding Needed):** Pick your JLPT level & topic, copy the 1-click prompt to ChatGPT / DeepSeek / Claude, and paste the reply back to practice interactively offline.
 6. **117 Official Past Papers Index (2010–2026):** Searchable catalog linking directly to the remaining 107 newer papers, original listening audio, and explanations on [JCode JLPT](https://jlpt.toolyoyo.com).
 
 ---
@@ -35,7 +35,7 @@ An open-source, offline-first **JLPT (N5–N1)** study web app — the free core
 | 250 Original Daily 10 Questions (Instant Grading) | ✅ | ✅ |
 | Detailed Question-by-Question Explanations | — | ✅ |
 | Local Mistake Review (`localStorage`) | ✅ | ✅ |
-| Custom JSON Quiz Importer | ✅ | — |
+| AI Custom Practice Generator (Prompt + Auto-Parse) | ✅ | — |
 | **10 Oldest Past Papers (2 per level, 1,007 Qs + Scans)** | ✅ Playable Offline | ✅ + Audio & Explanations |
 | **107 Newer Past Papers (2011–2026) Scans & Audio** | 🔗 Index Only | ✅ Free Scans & Audio |
 | **Free Interactive Mock Exam (1 per level)** | 🔗 Links to Cloud | ✅ Free Auto-Grading |

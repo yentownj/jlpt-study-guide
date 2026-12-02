@@ -16,7 +16,7 @@
       cloudLink: '官方完整版 ↗',
       navCatalog: '题库目录',
       navMistakes: '错题重练',
-      navCustom: '自定义导入',
+      navCustom: 'AI 出题练习',
       cdKicker: 'JLPT 考试倒计时',
       cdToday: 'JLPT 考试日',
       cdDayUnit: '天',
@@ -66,13 +66,21 @@
       retryMistakes: '重练全部错题',
       clearAll: '清空错题本',
       removeOne: '已掌握 · 移除',
-      customTitle: '自定义 JSON 模拟题导入',
-      customSub: '支持老师或学习者导入自己的 JSON 题库（纯本地运行，不上传服务器）。',
-      loadSample: '填入示例题目',
-      uploadFile: '选择 JSON 文件',
-      startCustom: '开始练习导入题库',
-      customSavedToast: '题库已导入，共 {n} 题',
-      customErrToast: 'JSON 格式有误，请检查是否为题目数组或包含 N5–N1 对象',
+      customTitle: 'AI 专属练习生成器',
+      customSub: '不会写代码也能用：复制指令发给 DeepSeek / 豆包 / ChatGPT 等任意 AI，把回复粘贴回来就能直接交互刷题（纯本地运行）。',
+      aiStep1: '选择目标与题型，一键复制指令发给任意 AI',
+      aiStep2: '把 AI 回复的内容直接粘贴到下方（无需去掉多余文字）',
+      aiCopyPrompt: '📋 复制 AI 出题指令',
+      aiCopiedToast: '✅ 已复制指令！去任意 AI 工具粘贴发送，再把回复贴回第 2 步即可',
+      aiPastePh: '把 DeepSeek / 豆包 / ChatGPT / Kimi 等 AI 生成的整段回复直接粘贴到这里…',
+      aiFocusAll: '综合（词汇+语法）',
+      aiFocusVocab: '文字词汇 / 汉字读音',
+      aiFocusGrammar: '高频语法',
+      loadSample: '试做示例题目',
+      uploadFile: '导入 .json 文件',
+      startCustom: '✨ 生成互动练习并开始做题',
+      customSavedToast: '已解析 {n} 道 AI 练习题，开始做题！',
+      customErrToast: '未识别到有效题目，请确认已完整粘贴 AI 生成的回复内容',
       examModalTitle: '前往官方云端版做完整真题',
       examModalBody: '为尊重官方版权与提供流畅的原声听力、逐题判分与错题本同步，117 套 2010–2026 历年真题原卷托管在 JCode 官方云端版：',
       examModalBtn: '去 jlpt.toolyoyo.com 打开本卷 ↗',
@@ -84,7 +92,7 @@
       cloudLink: 'Full Cloud Edition ↗',
       navCatalog: 'Past Papers',
       navMistakes: 'Mistakes',
-      navCustom: 'Custom JSON',
+      navCustom: 'AI Practice',
       cdKicker: 'JLPT Exam Countdown',
       cdToday: 'JLPT Exam Day',
       cdDayUnit: 'days',
@@ -134,13 +142,21 @@
       retryMistakes: 'Retry All Mistakes',
       clearAll: 'Clear All',
       removeOne: 'Mastered · Remove',
-      customTitle: 'Custom JSON Quiz Importer',
-      customSub: 'Paste or upload your own JSON quiz to practice offline in the same interface (stays 100% local).',
-      loadSample: 'Load Sample JSON',
-      uploadFile: 'Upload .json File',
-      startCustom: 'Start Custom Quiz',
-      customSavedToast: 'Loaded {n} custom questions',
-      customErrToast: 'Invalid JSON format. Expected an array of {q, o, a, e?} items.',
+      customTitle: 'AI Custom Practice Generator',
+      customSub: 'No coding needed: copy the prompt to ChatGPT / DeepSeek / Claude, paste the reply back here, and practice interactively offline.',
+      aiStep1: 'Choose level & topic, then copy the prompt to any AI',
+      aiStep2: 'Paste the AI reply below (extra text or markdown fences are cleaned automatically)',
+      aiCopyPrompt: '📋 Copy AI Prompt',
+      aiCopiedToast: '✅ Prompt copied! Send it to any AI, then paste the reply into Step 2',
+      aiPastePh: 'Paste the full reply from ChatGPT / DeepSeek / Claude here…',
+      aiFocusAll: 'Mixed (Vocab + Grammar)',
+      aiFocusVocab: 'Kanji & Vocabulary',
+      aiFocusGrammar: 'Grammar Patterns',
+      loadSample: 'Load Sample',
+      uploadFile: 'Import .json',
+      startCustom: '✨ Start Interactive Practice',
+      customSavedToast: 'Loaded {n} questions — let’s practice!',
+      customErrToast: 'Could not find valid questions. Please paste the complete AI reply.',
       examModalTitle: 'Open Full Past Paper on Cloud Edition',
       examModalBody: 'To respect exam copyrights and deliver original scans, listening audio, auto-grading, and cloud sync, all 117 official past papers (2010–2026) are hosted on JCode Cloud:',
       examModalBtn: 'Open on jlpt.toolyoyo.com ↗',
@@ -162,6 +178,9 @@
     era: 'ALL',
     onlyOpen: false,
     q: '',
+    aiLevel: 'N3',
+    aiFocus: 'all',
+    aiCount: 10,
     activeExamId: null,
     examSec: 0,
     examPaper: 'paper0',
@@ -571,24 +590,76 @@
     document.getElementById('main').innerHTML = h;
   }
 
+  function buildAiPrompt() {
+    var lv = state.aiLevel || 'N3';
+    var cnt = state.aiCount || 10;
+    var focusMapZh = { all: '词汇、汉字与语法综合', vocab: '文字词汇与汉字读音', grammar: '高频语法接续与辨析' };
+    var focusMapEn = { all: 'vocabulary, kanji, and grammar', vocab: 'kanji reading & vocabulary', grammar: 'grammar patterns' };
+    if (state.lang === 'zh') {
+      return '请为我生成 ' + cnt + ' 道 JLPT ' + lv + ' 的' + (focusMapZh[state.aiFocus] || focusMapZh.all) + '选择题。\n' +
+        '要求：只输出纯 JSON 数组，不要额外解释。每题格式为：\n' +
+        '{"q":"题干（含括号）","o":["选项1","选项2","选项3","选项4"],"a":0}\n' +
+        '其中 a 为正确答案下标（0 到 3）。';
+    }
+    return 'Generate ' + cnt + ' multiple-choice JLPT ' + lv + ' questions focusing on ' + (focusMapEn[state.aiFocus] || focusMapEn.all) + '.\n' +
+      'Output ONLY a valid JSON array with no extra text. Format each item as:\n' +
+      '{"q":"question text","o":["opt1","opt2","opt3","opt4"],"a":0}\n' +
+      'where a is the 0-based index (0 to 3) of the correct option.';
+  }
+
+  function extractQuizArray(raw) {
+    var txt = String(raw || '').trim();
+    txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+    var start = txt.indexOf('[');
+    var end = txt.lastIndexOf(']');
+    if (start >= 0 && end > start) txt = txt.slice(start, end + 1);
+    var parsed = JSON.parse(txt);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(function (x) {
+      return x && x.q && Array.isArray(x.o) && x.o.length >= 2 && typeof x.a === 'number';
+    });
+  }
+
   function renderCustom() {
     var saved = loadJSON(LS_CUSTOM, null);
-    var sampleText = JSON.stringify([
-      { q: 'きょうは とても （　）ですね。', o: ['あつい', 'あつく', 'あつくて', 'あつかった'], a: 0 },
-      { q: '日本語の 勉強は （　）ですが、楽しいです。', o: ['たいへん', 'たいへんな', 'たいへんに', 'たいへんで'], a: 0 }
-    ], null, 2);
+    var promptText = buildAiPrompt();
+    var focusOpts = [
+      ['all', t('aiFocusAll')],
+      ['vocab', t('aiFocusVocab')],
+      ['grammar', t('aiFocusGrammar')]
+    ];
 
     var h = '<div class="section-head"><div><h2>' + esc(t('customTitle')) + '</h2><p class="muted tiny" style="margin:4px 0 0">' + esc(t('customSub')) + '</p></div></div>' +
-      '<div class="card">' +
+      '<div class="ai-steps">' +
+      '<div class="ai-step">' +
+      '<div class="ai-step-head"><span class="ai-num">1</span><b>' + esc(t('aiStep1')) + '</b></div>' +
+      '<div class="ai-controls">' +
+      ['N5', 'N4', 'N3', 'N2', 'N1'].map(function (l) {
+        return '<button type="button" class="chip ' + (state.aiLevel === l ? 'on' : '') + '" data-cact="aiLv" data-v="' + l + '">' + l + '</button>';
+      }).join('') +
+      '<span class="divider-v"></span>' +
+      focusOpts.map(function (f) {
+        return '<button type="button" class="chip ' + (state.aiFocus === f[0] ? 'on' : '') + '" data-cact="aiFocus" data-v="' + f[0] + '">' + esc(f[1]) + '</button>';
+      }).join('') +
+      '<span class="divider-v"></span>' +
+      [5, 10, 15].map(function (n) {
+        return '<button type="button" class="chip ' + (state.aiCount === n ? 'on' : '') + '" data-cact="aiCnt" data-v="' + n + '">' + n + 'Q</button>';
+      }).join('') +
+      '<button type="button" class="pill small" data-cact="copyPrompt">' + esc(t('aiCopyPrompt')) + '</button>' +
+      '</div>' +
+      '<div class="ai-prompt-preview">' + esc(promptText) + '</div>' +
+      '</div>' +
+      '<div class="ai-step">' +
+      '<div class="ai-step-head"><span class="ai-num">2</span><b>' + esc(t('aiStep2')) + '</b></div>' +
       '<div class="custom-toolbar">' +
+      '<button type="button" class="pill small" data-cact="run">' + esc(t('startCustom')) + '</button>' +
       '<button type="button" class="pill ghost small" data-cact="sample">' + esc(t('loadSample')) + '</button>' +
       '<label class="pill ghost small" style="cursor:pointer">' + esc(t('uploadFile')) + '<input type="file" accept=".json,application/json" id="customFile" hidden></label>' +
-      '<button type="button" class="pill small" data-cact="run">' + esc(t('startCustom')) + '</button>' +
       '</div>' +
-      '<textarea class="custom-area" id="customJsonBox" placeholder=\'[{"q":"...","o":["a","b","c","d"],"a":0}]\'>' +
-      esc(saved ? JSON.stringify(saved, null, 2) : sampleText) +
+      '<textarea class="custom-area" id="customJsonBox" placeholder="' + esc(t('aiPastePh')) + '">' +
+      esc(saved ? JSON.stringify(saved, null, 2) : '') +
       '</textarea>' +
-      '</div>';
+      '</div></div>';
     document.getElementById('main').innerHTML = h;
   }
 
@@ -854,6 +925,18 @@
     if (cact) {
       var ca = cact.getAttribute('data-cact');
       var box = document.getElementById('customJsonBox');
+      if (ca === 'aiLv') { state.aiLevel = cact.getAttribute('data-v'); renderCustom(); return; }
+      if (ca === 'aiFocus') { state.aiFocus = cact.getAttribute('data-v'); renderCustom(); return; }
+      if (ca === 'aiCnt') { state.aiCount = Number(cact.getAttribute('data-v')); renderCustom(); return; }
+      if (ca === 'copyPrompt') {
+        var pt = buildAiPrompt();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pt).then(function () { toast(t('aiCopiedToast')); });
+        } else {
+          toast(t('aiCopiedToast'));
+        }
+        return;
+      }
       if (ca === 'sample' && box) {
         box.value = JSON.stringify([
           { q: 'きょうは とても （　）ですね。', o: ['あつい', 'あつく', 'あつくて', 'あつかった'], a: 0 },
@@ -861,13 +944,11 @@
         ], null, 2);
       } else if (ca === 'run' && box) {
         try {
-          var parsed = JSON.parse(box.value);
-          var list = Array.isArray(parsed) ? parsed : [];
-          list = list.filter(function (x) { return x && x.q && Array.isArray(x.o) && x.o.length >= 2 && typeof x.a === 'number'; });
+          var list = extractQuizArray(box.value);
           if (!list.length) throw new Error('empty');
           saveJSON(LS_CUSTOM, list);
           toast(t('customSavedToast', { n: list.length }));
-          openQuizDialog({ level: 'CUSTOM', title: t('navCustom'), questions: list, isDaily: false, allowReroll: false });
+          openQuizDialog({ level: state.aiLevel || 'AI', title: t('navCustom'), questions: list, isDaily: false, allowReroll: false });
         } catch (err) {
           toast(t('customErrToast'));
         }
