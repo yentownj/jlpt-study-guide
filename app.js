@@ -10,168 +10,25 @@
   var LS_MISTAKES = 'jcode_lite_mistakes';
   var LS_CUSTOM = 'jcode_lite_custom_quiz';
 
-  var I18N = {
-    zh: {
-      brandText: 'JLPT 开源离线版',
-      cloudLink: '官方完整版 ↗',
-      navCatalog: '题库目录',
-      navMistakes: '错题重练',
-      navCustom: 'AI 出题练习',
-      cdKicker: 'JLPT 考试倒计时',
-      cdToday: 'JLPT 考试日',
-      cdDayUnit: '天',
-      heroTitle: '把日语真题，<br>一道道做懂。',
-      heroSub: 'GitHub 开源离线免费版：包含 N5–N1 每级 2 套完整开源真题（共 10 套 · 1,007 题 + 原卷扫描图）、250 道每日 10 题、本地错题重练与自定义 JSON 导题。逐题解析、原声听力与其余 107 套历年真题请前往官方云端版。',
-      heroCtaDaily: '开始今日 10 题',
-      heroCtaCatalog: '浏览 117 套真题目录 ↓',
-      statFree: '道开源练习题（10 套真题 + 250 每日题）',
-      statExams: '套官方历年真题索引',
-      dailyTitle: '今日 10 题',
-      dailySub: '每日热身',
-      dailyStart: '开始打卡 ›',
-      dailyDone: '今日已打卡 ✓',
-      allLevels: '全部级别',
-      allEras: '全部年代',
-      onlyOpen: '🆓 开源离线可做 (10)',
-      searchPh: '搜索年份、级别、卷号…',
-      catalogNote: '共 {n} 套 · 其中每级 2 套最旧真题（共 10 套）可直接在开源离线版做题与判分；原声听力、逐题解析与其余 107 套托管于 jlpt.toolyoyo.com',
-      openOfflineBadge: '🆓 开源离线完整卷',
-      freeMockBadge: '🆓 官方免费模考',
-      freeScanBadge: '📄 免费原卷 + 听力',
-      backCatalog: '← 返回目录',
-      gradeExam: '提交判分',
-      resetExam: '重做本卷',
-      examScoreLabel: '本卷得分',
-      examUpsellBar: '原声听力与逐题详细解析请前往官方版：',
-      openCloudExam: '在 jlpt.toolyoyo.com 打开本卷 ↗',
-      scanLabel: '原卷扫描图',
-      prevPage: '上一页',
-      nextPage: '下一页',
-      pageMissing: '请直接参考右侧题目文本或前往官方版查看。',
-      dailyStreakToast: '🎉 今日 10 题打卡完成！连续学习 {n} 天',
-      dailyErr: '题库暂未加载',
-      close: '关闭',
-      reroll: '换一组 10 题',
-      next: '下一题 ›',
-      finish: '查看结果',
-      backHome: '返回首页',
-      correct: '✓ 正确',
-      wrong: '✕ 错题（已加入错题本）',
-      explainUpsell: '详细考点解析与 117 套历年真题请前往官方版：',
-      doneMsg: '今日打卡已完成，继续保持手感！',
-      setMsg: '完成本组练习！',
-      mistakesTitle: '本地错题重练',
-      mistakesSub: '做错的题目会自动保存在你的浏览器本地（支持离线），随时重刷巩固。',
-      mistakesEmpty: '目前还没有错题。去刷一组「今日 10 题」试试吧！',
-      retryMistakes: '重练全部错题',
-      clearAll: '清空错题本',
-      removeOne: '已掌握 · 移除',
-      customTitle: 'AI 专属练习生成器',
-      customSub: '不会写代码也能用：复制指令发给 DeepSeek / 豆包 / ChatGPT 等任意 AI，把回复粘贴回来就能直接交互刷题（纯本地运行）。',
-      aiStep1: '选择目标与题型，一键复制指令发给任意 AI',
-      aiStep2: '把 AI 回复的内容直接粘贴到下方（无需去掉多余文字）',
-      aiCopyPrompt: '📋 复制 AI 出题指令',
-      aiCopiedToast: '✅ 已复制指令！去任意 AI 工具粘贴发送，再把回复贴回第 2 步即可',
-      aiPastePh: '把 DeepSeek / 豆包 / ChatGPT / Kimi 等 AI 生成的整段回复直接粘贴到这里…',
-      aiFocusAll: '综合（词汇+语法）',
-      aiFocusVocab: '文字词汇 / 汉字读音',
-      aiFocusGrammar: '高频语法',
-      loadSample: '试做示例题目',
-      uploadFile: '导入 .json 文件',
-      startCustom: '✨ 生成互动练习并开始做题',
-      customSavedToast: '已解析 {n} 道 AI 练习题，开始做题！',
-      customErrToast: '未识别到有效题目，请确认已完整粘贴 AI 生成的回复内容',
-      examModalTitle: '前往官方云端版做完整真题',
-      examModalBody: '为尊重官方版权与提供流畅的原声听力、逐题判分与错题本同步，117 套 2010–2026 历年真题原卷托管在 JCode 官方云端版：',
-      examModalBtn: '去 jlpt.toolyoyo.com 打开本卷 ↗',
-      footLeft: 'JCode JLPT Lite（开源离线版）· 下载 ZIP 双击 index.html 即可离线运行',
-      footRight: '官方完整版（117 套真题 + 听力 + 模考）：'
-    },
-    en: {
-      brandText: 'JLPT Open Lite',
-      cloudLink: 'Full Cloud Edition ↗',
-      navCatalog: 'Past Papers',
-      navMistakes: 'Mistakes',
-      navCustom: 'AI Practice',
-      cdKicker: 'JLPT Exam Countdown',
-      cdToday: 'JLPT Exam Day',
-      cdDayUnit: 'days',
-      heroTitle: 'Master JLPT<br>One Question at a Time.',
-      heroSub: 'Open-source offline edition: 10 full open-source past papers (2 oldest per level, 1,007 Qs + scans), 250 Daily 10 Qs, local mistake review, and custom JSON import. Visit the cloud edition for audio, detailed explanations, and all 117 papers.',
-      heroCtaDaily: 'Start Daily 10',
-      heroCtaCatalog: 'Browse 117 Past Papers ↓',
-      statFree: 'Open-Source Practice Qs (10 Papers + Daily)',
-      statExams: 'Official Past Papers Index',
-      dailyTitle: 'Daily 10',
-      dailySub: 'Daily Warm-up',
-      dailyStart: 'Start ›',
-      dailyDone: 'Done Today ✓',
-      allLevels: 'All Levels',
-      allEras: 'All Years',
-      onlyOpen: '🆓 Open Offline (10)',
-      searchPh: 'Search year, level, exam ID…',
-      catalogNote: '{n} papers · The 2 oldest papers per level (10 total) are playable offline right here; listening audio, detailed explanations & remaining 107 papers are on jlpt.toolyoyo.com',
-      openOfflineBadge: '🆓 Open Offline Paper',
-      freeMockBadge: '🆓 Cloud Free Mock',
-      freeScanBadge: '📄 Free Scans + Audio',
-      backCatalog: '← Back to Catalog',
-      gradeExam: 'Grade Exam',
-      resetExam: 'Reset',
-      examScoreLabel: 'Score',
-      examUpsellBar: 'Listening audio & detailed explanations are on JCode Cloud:',
-      openCloudExam: 'Open on jlpt.toolyoyo.com ↗',
-      scanLabel: 'Original Paper Scan',
-      prevPage: 'Prev',
-      nextPage: 'Next',
-      pageMissing: 'Refer to the question text or open on JCode Cloud.',
-      dailyStreakToast: '🎉 Daily 10 completed! {n}-day streak',
-      dailyErr: 'Question bank not loaded',
-      close: 'Close',
-      reroll: 'New Set (10 Qs)',
-      next: 'Next ›',
-      finish: 'View Summary',
-      backHome: 'Back Home',
-      correct: '✓ Correct',
-      wrong: '✕ Wrong (Saved to Mistakes)',
-      explainUpsell: 'Detailed explanations & 117 past papers on: ',
-      doneMsg: 'Daily goal completed! Keep the momentum going.',
-      setMsg: 'Practice set completed!',
-      mistakesTitle: 'Local Mistake Review',
-      mistakesSub: 'Incorrect answers are automatically saved locally in your browser (works offline) for quick retry.',
-      mistakesEmpty: 'No saved mistakes yet. Try a Daily 10 warm-up set!',
-      retryMistakes: 'Retry All Mistakes',
-      clearAll: 'Clear All',
-      removeOne: 'Mastered · Remove',
-      customTitle: 'AI Custom Practice Generator',
-      customSub: 'No coding needed: copy the prompt to ChatGPT / DeepSeek / Claude, paste the reply back here, and practice interactively offline.',
-      aiStep1: 'Choose level & topic, then copy the prompt to any AI',
-      aiStep2: 'Paste the AI reply below (extra text or markdown fences are cleaned automatically)',
-      aiCopyPrompt: '📋 Copy AI Prompt',
-      aiCopiedToast: '✅ Prompt copied! Send it to any AI, then paste the reply into Step 2',
-      aiPastePh: 'Paste the full reply from ChatGPT / DeepSeek / Claude here…',
-      aiFocusAll: 'Mixed (Vocab + Grammar)',
-      aiFocusVocab: 'Kanji & Vocabulary',
-      aiFocusGrammar: 'Grammar Patterns',
-      loadSample: 'Load Sample',
-      uploadFile: 'Import .json',
-      startCustom: '✨ Start Interactive Practice',
-      customSavedToast: 'Loaded {n} questions — let’s practice!',
-      customErrToast: 'Could not find valid questions. Please paste the complete AI reply.',
-      examModalTitle: 'Open Full Past Paper on Cloud Edition',
-      examModalBody: 'To respect exam copyrights and deliver original scans, listening audio, auto-grading, and cloud sync, all 117 official past papers (2010–2026) are hosted on JCode Cloud:',
-      examModalBtn: 'Open on jlpt.toolyoyo.com ↗',
-      footLeft: 'JCode JLPT Lite (Open-Source Offline) · Works via file:// or GitHub Pages',
-      footRight: 'Full Edition (117 Past Papers + Audio): '
+  var I18N = window.JCODE_I18N || {};
+
+  function detectBrowserLang() {
+    var raw = (navigator.language || 'en').toLowerCase();
+    if (raw.indexOf('zh') === 0) {
+      return /(hant|tw|hk|mo)/.test(raw) ? 'zh-Hant' : 'zh-Hans';
     }
-  };
+    var base = raw.split('-')[0];
+    return I18N[base] ? base : 'en';
+  }
 
   var state = {
     lang: (function () {
       try {
         var saved = localStorage.getItem(LS_LANG);
-        if (saved === 'zh' || saved === 'en') return saved;
+        if (saved && I18N[saved]) return saved;
+        if (saved === 'zh') return 'zh-Hans';
       } catch (e) {}
-      return /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+      return detectBrowserLang();
     })(),
     view: 'catalog',
     level: 'ALL',
@@ -459,10 +316,11 @@
   }
 
   function renderTopbar() {
-    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = (I18N[state.lang] && I18N[state.lang].htmlLang) || 'en';
     document.getElementById('brandText').textContent = t('brandText');
     document.getElementById('cloudLink').textContent = t('cloudLink');
-    document.getElementById('langBtn').textContent = state.lang === 'zh' ? 'EN' : '简中';
+    var langSel = document.getElementById('langSelect');
+    if (langSel) langSel.value = state.lang;
     var mCount = getMistakes().length;
     var nav = document.getElementById('topnav');
     nav.innerHTML =
@@ -595,7 +453,7 @@
     var cnt = state.aiCount || 10;
     var focusMapZh = { all: '词汇、汉字与语法综合', vocab: '文字词汇与汉字读音', grammar: '高频语法接续与辨析' };
     var focusMapEn = { all: 'vocabulary, kanji, and grammar', vocab: 'kanji reading & vocabulary', grammar: 'grammar patterns' };
-    if (state.lang === 'zh') {
+    if (state.lang === 'zh-Hans' || state.lang === 'zh-Hant') {
       return '请为我生成 ' + cnt + ' 道 JLPT ' + lv + ' 的' + (focusMapZh[state.aiFocus] || focusMapZh.all) + '选择题。\n' +
         '要求：只输出纯 JSON 数组，不要额外解释。每题格式为：\n' +
         '{"q":"题干（含括号）","o":["选项1","选项2","选项3","选项4"],"a":0}\n' +
@@ -957,6 +815,11 @@
   });
 
   document.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.id === 'langSelect') {
+      state.lang = ev.target.value;
+      try { localStorage.setItem(LS_LANG, state.lang); } catch (e) {}
+      renderAll();
+    }
     if (ev.target && ev.target.id === 'cdLevelSelect') {
       state.targetLevel = ev.target.value;
       try { localStorage.setItem(LS_LEVEL, state.targetLevel); } catch (e) {}
