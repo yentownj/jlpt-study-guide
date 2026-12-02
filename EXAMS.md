@@ -1,4 +1,4 @@
-🌐 [English](README.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
+🌐 [English](README.md) · [简体中文](README.zh-Hans.md)
 
 # JLPT Past Papers Direct Index (2010–2026 · 117 Exams)
 

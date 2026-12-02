@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JCode JLPT Lite · 开源离线日语热身与真题索引 / Open-Source JLPT Practice</title>
+<meta name="description" content="Open-source offline JLPT N5–N1 daily 10 practice, local mistake review, custom JSON quiz importer, and 117 past papers index for jlpt.toolyoyo.com.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="jcode-site">
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-act="home" type="button">
+        <span class="brand-mark">JCode</span>
+        <span class="brand-text" id="brandText">JLPT 开源离线版</span>
+      </button>
+      <nav class="topnav" id="topnav"></nav>
+      <div class="topbar-right">
+        <button type="button" class="pill ghost small" id="langBtn" data-act="toggleLang">EN</button>
+        <a class="pill small" href="https://jlpt.toolyoyo.com" target="_blank" rel="noopener" id="cloudLink">官方完整版 ↗</a>
+      </div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="data/daily-bank.js"></script>
+<script src="data/exams-catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
