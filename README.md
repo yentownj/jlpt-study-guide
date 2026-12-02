@@ -38,7 +38,7 @@ An open-source, offline-first **JLPT (N5–N1)** study web app — the free core
 | AI Custom Practice Generator (Prompt + Auto-Parse) | ✅ | — |
 | **10 Oldest Past Papers (2 per level, 1,007 Qs + Scans)** | ✅ Playable Offline | ✅ + Audio & Explanations |
 | **107 Newer Past Papers (2011–2026) Scans & Audio** | 🔗 Index Only | ✅ Free Scans & Audio |
-| **Free Interactive Mock Exam (1 per level)** | 🔗 Links to Cloud | ✅ Free Auto-Grading |
+| **Free Interactive Mock Exam (2 oldest per level, 10 total)** | ✅ Playable Offline | ✅ Free Auto-Grading + Audio |
 | **Full Auto-Grading, Timed Mock & Cloud Sync** | — | ✅ Member Unlock |
 
 ---

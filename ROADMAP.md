@@ -10,11 +10,11 @@
 
 选定你的目标等级，用**模考模式**完整计时做 1 套免费样卷，拿到初始 `180` 分制估算分与各科薄弱项：
 
-- **N1 摸底**：[N1 2010-07（🆓 免费完整模考）](https://jlpt.toolyoyo.com/exam/N1-2010-07)
-- **N2 摸底**：[N2 2010-07（🆓 免费完整模考）](https://jlpt.toolyoyo.com/exam/N2-2010-07)
-- **N3 摸底**：[N3 2010-07（🆓 免费完整模考）](https://jlpt.toolyoyo.com/exam/N3-2010-07)
-- **N4 摸底**：[N4 2010（🆓 免费完整模考）](https://jlpt.toolyoyo.com/exam/N4-2010-00)
-- **N5 摸底**：[N5 2010（🆓 免费完整模考）](https://jlpt.toolyoyo.com/exam/N5-2010-00)
+- **N1 摸底**：[N1 2010-07](https://jlpt.toolyoyo.com/exam/N1-2010-07) · [N1 2010-12](https://jlpt.toolyoyo.com/exam/N1-2010-12)（🆓 免费完整模考）
+- **N2 摸底**：[N2 2010-07](https://jlpt.toolyoyo.com/exam/N2-2010-07) · [N2 2010-12](https://jlpt.toolyoyo.com/exam/N2-2010-12)（🆓 免费完整模考）
+- **N3 摸底**：[N3 2010-07](https://jlpt.toolyoyo.com/exam/N3-2010-07) · [N3 2010-12](https://jlpt.toolyoyo.com/exam/N3-2010-12)（🆓 免费完整模考）
+- **N4 摸底**：[N4 2010](https://jlpt.toolyoyo.com/exam/N4-2010-00) · [N4 2012](https://jlpt.toolyoyo.com/exam/N4-2012-00)（🆓 免费完整模考）
+- **N5 摸底**：[N5 2010](https://jlpt.toolyoyo.com/exam/N5-2010-00) · [N5 2012-12](https://jlpt.toolyoyo.com/exam/N5-2012-12)（🆓 免费完整模考）
 
 ---
 
