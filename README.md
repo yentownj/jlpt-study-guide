@@ -11,11 +11,18 @@ An open-source, offline-first **JLPT (N5–N1)** study web app — the free core
 
 ## ✨ What's Included in the Open-Source Offline Edition
 
-1. **JLPT Exam Countdown (N5–N1):** Timezone-aware countdown to the next July / December JLPT exam.
-2. **250 Original Practice Questions (50 per level N5–N1):** Instant right/wrong grading and Daily 10 warm-up streak tracking. *(Detailed explanations are exclusive to `https://jlpt.toolyoyo.com`.)*
-3. **Local Mistake Review:** Wrong answers are automatically saved in your browser (`localStorage`) for offline retry.
-4. **Custom JSON Quiz Importer:** Teachers and learners can import their own `.json` question sets (`sample-custom-quiz.json` included).
-5. **117 Official Past Papers Index (2010–2026):** Searchable catalog linking directly to original exam scans and listening audio on [JCode JLPT](https://jlpt.toolyoyo.com).
+1. **10 Full Open-Source Past Papers (2 Oldest per Level N5–N1, 1,007 Questions):**
+   - `N5-2010-00`, `N5-2012-12`
+   - `N4-2010-00`, `N4-2012-00`
+   - `N3-2010-07`, `N3-2010-12`
+   - `N2-2010-07`, `N2-2010-12`
+   - `N1-2010-07`, `N1-2010-12`
+   - Includes full structured questions, original exam page scans, and instant auto-grading offline. *(Listening audio and detailed explanations are hosted on `https://jlpt.toolyoyo.com`.)*
+2. **JLPT Exam Countdown (N5–N1):** Timezone-aware countdown to the next July / December JLPT exam.
+3. **250 Original Practice Questions (50 per level N5–N1):** Instant right/wrong grading and Daily 10 warm-up streak tracking. *(Detailed explanations are exclusive to `https://jlpt.toolyoyo.com`.)*
+4. **Local Mistake Review:** Wrong answers are automatically saved in your browser (`localStorage`) for offline retry.
+5. **Custom JSON Quiz Importer:** Teachers and learners can import their own `.json` question sets (`sample-custom-quiz.json` included).
+6. **117 Official Past Papers Index (2010–2026):** Searchable catalog linking directly to the remaining 107 newer papers, original listening audio, and explanations on [JCode JLPT](https://jlpt.toolyoyo.com).
 
 ---
 
@@ -29,7 +36,8 @@ An open-source, offline-first **JLPT (N5–N1)** study web app — the free core
 | Detailed Question-by-Question Explanations | — | ✅ |
 | Local Mistake Review (`localStorage`) | ✅ | ✅ |
 | Custom JSON Quiz Importer | ✅ | — |
-| **117 Official Past Papers (2010–2026) Scans & Audio** | 🔗 Index Only | ✅ Free Scans & Audio |
+| **10 Oldest Past Papers (2 per level, 1,007 Qs + Scans)** | ✅ Playable Offline | ✅ + Audio & Explanations |
+| **107 Newer Past Papers (2011–2026) Scans & Audio** | 🔗 Index Only | ✅ Free Scans & Audio |
 | **Free Interactive Mock Exam (1 per level)** | 🔗 Links to Cloud | ✅ Free Auto-Grading |
 | **Full Auto-Grading, Timed Mock & Cloud Sync** | — | ✅ Member Unlock |
 
@@ -49,6 +57,7 @@ An open-source, offline-first **JLPT (N5–N1)** study web app — the free core
 
 ## 📚 Study Resources in This Repo
 
+- [`data/open-exams.json`](data/open-exams.json) — 10 oldest JLPT past papers (2 per level N5–N1, 1,007 questions, no explanations).
 - [`data/daily-bank.json`](data/daily-bank.json) — 250 open-source JLPT N5–N1 practice questions (question, options, and answer key).
 - [`EXAMS.md`](EXAMS.md) — Direct index of all 117 JLPT N5–N1 past papers (2010–2026).
 - [`study-tracker.csv`](study-tracker.csv) — Importable CSV tracker for Excel, Google Sheets, and Notion.

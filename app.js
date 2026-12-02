@@ -1,6 +1,7 @@
 (function () {
   var BANK = window.JCODE_DAILY_BANK || {};
   var EXAMS = window.JCODE_EXAMS_CATALOG || [];
+  var OPEN_EXAMS = window.JCODE_OPEN_EXAMS || {};
   var CLOUD_URL = 'https://jlpt.toolyoyo.com';
 
   var LS_LANG = 'jcode_lite_lang';
@@ -20,10 +21,10 @@
       cdToday: 'JLPT 考试日',
       cdDayUnit: '天',
       heroTitle: '把日语真题，<br>一道道做懂。',
-      heroSub: 'GitHub 开源离线免费版：包含 250 道原创 N5–N1 练习题、每日 10 题打卡、本地错题重练与自定义 JSON 导题。逐题解析、117 套历年真题与原声听力请前往官方云端版。',
+      heroSub: 'GitHub 开源离线免费版：包含 N5–N1 每级 2 套完整开源真题（共 10 套 · 1,007 题 + 原卷扫描图）、250 道每日 10 题、本地错题重练与自定义 JSON 导题。逐题解析、原声听力与其余 107 套历年真题请前往官方云端版。',
       heroCtaDaily: '开始今日 10 题',
       heroCtaCatalog: '浏览 117 套真题目录 ↓',
-      statFree: '道开源原创题（N5–N1）',
+      statFree: '道开源练习题（10 套真题 + 250 每日题）',
       statExams: '套官方历年真题索引',
       dailyTitle: '今日 10 题',
       dailySub: '每日热身',
@@ -31,10 +32,22 @@
       dailyDone: '今日已打卡 ✓',
       allLevels: '全部级别',
       allEras: '全部年代',
+      onlyOpen: '🆓 开源离线可做 (10)',
       searchPh: '搜索年份、级别、卷号…',
-      catalogNote: '共 {n} 套官方历年真题（2010–2026）· 原卷图片、原声听力与自动判分托管于 jlpt.toolyoyo.com',
-      freeMockBadge: '🆓 免费交互模考',
+      catalogNote: '共 {n} 套 · 其中每级 2 套最旧真题（共 10 套）可直接在开源离线版做题与判分；原声听力、逐题解析与其余 107 套托管于 jlpt.toolyoyo.com',
+      openOfflineBadge: '🆓 开源离线完整卷',
+      freeMockBadge: '🆓 官方免费模考',
       freeScanBadge: '📄 免费原卷 + 听力',
+      backCatalog: '← 返回目录',
+      gradeExam: '提交判分',
+      resetExam: '重做本卷',
+      examScoreLabel: '本卷得分',
+      examUpsellBar: '原声听力与逐题详细解析请前往官方版：',
+      openCloudExam: '在 jlpt.toolyoyo.com 打开本卷 ↗',
+      scanLabel: '原卷扫描图',
+      prevPage: '上一页',
+      nextPage: '下一页',
+      pageMissing: '请直接参考右侧题目文本或前往官方版查看。',
       dailyStreakToast: '🎉 今日 10 题打卡完成！连续学习 {n} 天',
       dailyErr: '题库暂未加载',
       close: '关闭',
@@ -76,10 +89,10 @@
       cdToday: 'JLPT Exam Day',
       cdDayUnit: 'days',
       heroTitle: 'Master JLPT<br>One Question at a Time.',
-      heroSub: 'Open-source offline edition: 250 original N5–N1 practice questions, Daily 10 streak, local mistake review, and custom JSON quiz import. Visit the cloud edition for detailed explanations, 117 past papers & audio.',
+      heroSub: 'Open-source offline edition: 10 full open-source past papers (2 oldest per level, 1,007 Qs + scans), 250 Daily 10 Qs, local mistake review, and custom JSON import. Visit the cloud edition for audio, detailed explanations, and all 117 papers.',
       heroCtaDaily: 'Start Daily 10',
       heroCtaCatalog: 'Browse 117 Past Papers ↓',
-      statFree: 'Open-Source Practice Qs',
+      statFree: 'Open-Source Practice Qs (10 Papers + Daily)',
       statExams: 'Official Past Papers Index',
       dailyTitle: 'Daily 10',
       dailySub: 'Daily Warm-up',
@@ -87,10 +100,22 @@
       dailyDone: 'Done Today ✓',
       allLevels: 'All Levels',
       allEras: 'All Years',
+      onlyOpen: '🆓 Open Offline (10)',
       searchPh: 'Search year, level, exam ID…',
-      catalogNote: '{n} official past papers (2010–2026) · Original scans, listening audio & auto-grading hosted on jlpt.toolyoyo.com',
-      freeMockBadge: '🆓 Free Interactive Mock',
+      catalogNote: '{n} papers · The 2 oldest papers per level (10 total) are playable offline right here; listening audio, detailed explanations & remaining 107 papers are on jlpt.toolyoyo.com',
+      openOfflineBadge: '🆓 Open Offline Paper',
+      freeMockBadge: '🆓 Cloud Free Mock',
       freeScanBadge: '📄 Free Scans + Audio',
+      backCatalog: '← Back to Catalog',
+      gradeExam: 'Grade Exam',
+      resetExam: 'Reset',
+      examScoreLabel: 'Score',
+      examUpsellBar: 'Listening audio & detailed explanations are on JCode Cloud:',
+      openCloudExam: 'Open on jlpt.toolyoyo.com ↗',
+      scanLabel: 'Original Paper Scan',
+      prevPage: 'Prev',
+      nextPage: 'Next',
+      pageMissing: 'Refer to the question text or open on JCode Cloud.',
       dailyStreakToast: '🎉 Daily 10 completed! {n}-day streak',
       dailyErr: 'Question bank not loaded',
       close: 'Close',
@@ -135,7 +160,14 @@
     view: 'catalog',
     level: 'ALL',
     era: 'ALL',
+    onlyOpen: false,
     q: '',
+    activeExamId: null,
+    examSec: 0,
+    examPaper: 'paper0',
+    examPage: 1,
+    examAnswers: {},
+    examGraded: false,
     targetLevel: (function () {
       try { return localStorage.getItem(LS_LEVEL) || 'N2'; } catch (e) { return 'N2'; }
     })()
@@ -424,16 +456,23 @@
     var cd = nextJlptExam();
     var ds = dailySummary();
     var totalBank = Object.keys(BANK).reduce(function (acc, k) { return acc + (BANK[k] || []).length; }, 0);
+    var totalOpenQs = Object.keys(OPEN_EXAMS).reduce(function (acc, k) { return acc + (OPEN_EXAMS[k].questions || []).length; }, 0);
     var lvs = ['ALL', 'N5', 'N4', 'N3', 'N2', 'N1'];
     var eras = [['ALL', t('allEras')], ['2020', '2020s'], ['2010', '2010s']];
     var qLower = state.q.trim().toLowerCase();
 
     var filtered = EXAMS.filter(function (e) {
+      if (state.onlyOpen && !OPEN_EXAMS[e.id]) return false;
       if (state.level !== 'ALL' && e.level !== state.level) return false;
       if (state.era === '2020' && e.id.indexOf('-202') < 0) return false;
       if (state.era === '2010' && e.id.indexOf('-201') < 0) return false;
       if (qLower && (e.id + ' ' + e.period + ' ' + e.level).toLowerCase().indexOf(qLower) < 0) return false;
       return true;
+    });
+    filtered.sort(function (a, b) {
+      var ao = OPEN_EXAMS[a.id] ? 0 : 1;
+      var bo = OPEN_EXAMS[b.id] ? 0 : 1;
+      return ao - bo;
     });
 
     var h = '';
@@ -461,7 +500,7 @@
       '<a class="pill ghost" href="#examFilters">' + esc(t('heroCtaCatalog')) + '</a>' +
       '</div>' +
       '<div class="stats">' +
-      '<div class="stat"><b>' + totalBank + '</b><span>' + esc(t('statFree')) + '</span></div>' +
+      '<div class="stat"><b>' + (totalBank + totalOpenQs) + '</b><span>' + esc(t('statFree')) + '</span></div>' +
       '<div class="stat"><b>' + EXAMS.length + '</b><span>' + esc(t('statExams')) + '</span></div>' +
       '</div></div>' +
       '<div class="library-side">' +
@@ -485,16 +524,21 @@
       eras.map(function (x) {
         return '<button type="button" class="chip ' + (state.era === x[0] ? 'on' : '') + '" data-f="era" data-v="' + x[0] + '">' + esc(x[1]) + '</button>';
       }).join('') +
+      '<span class="divider-v"></span>' +
+      '<button type="button" class="chip ' + (state.onlyOpen ? 'on' : '') + '" data-act="toggleOnlyOpen">' + esc(t('onlyOpen')) + '</button>' +
       '<input class="search" id="searchBox" placeholder="' + esc(t('searchPh')) + '" value="' + esc(state.q) + '">' +
       '</div>';
 
     h += '<p class="muted tiny" style="margin:0 0 12px 4px">' + esc(t('catalogNote', { n: filtered.length })) + '</p>';
     h += '<div class="grid">' + filtered.map(function (e) {
+      var isOpen = !!OPEN_EXAMS[e.id];
       var isMock = e.free.indexOf('Interactive') >= 0;
+      var badgeCls = isOpen ? 'free-mock' : (isMock ? 'free-mock' : '');
+      var badgeText = isOpen ? t('openOfflineBadge') : (isMock ? t('freeMockBadge') : t('freeScanBadge'));
       return '<button type="button" class="card exam" data-exam="' + esc(e.id) + '">' +
         '<div class="exam-top"><span class="lv" data-level="' + esc(e.level) + '">' + esc(e.level) + '</span><b>' + esc(e.id) + '</b></div>' +
         '<div class="muted tiny">' + esc(e.period) + '</div>' +
-        '<div><span class="tag ' + (isMock ? 'free-mock' : '') + '">' + esc(isMock ? t('freeMockBadge') : t('freeScanBadge')) + '</span></div>' +
+        '<div><span class="tag ' + badgeCls + '">' + esc(badgeText) + '</span></div>' +
         '</button>';
     }).join('') + '</div>';
 
@@ -566,9 +610,105 @@
     }, 1000);
   }
 
+  function formatPrompt(prompt, ul) {
+    var safe = esc(prompt || '');
+    if (!ul) return safe;
+    var uSafe = esc(ul);
+    return safe.replace(uSafe, '<u>' + uSafe + '</u>');
+  }
+
+  function renderExam() {
+    var ex = OPEN_EXAMS[state.activeExamId];
+    if (!ex) { state.view = 'catalog'; renderCatalog(); return; }
+    var secs = ex.sections || [];
+    var secIdx = Math.min(state.examSec, Math.max(0, secs.length - 1));
+    var start = 0;
+    for (var i = 0; i < secIdx; i++) start += secs[i].count;
+    var count = secs[secIdx] ? secs[secIdx].count : ex.questions.length;
+    var slice = ex.questions.slice(start, start + count);
+    var ansMap = state.examAnswers[ex.id] || {};
+
+    var paperKeys = Object.keys(ex.papers || {});
+    if (!ex.papers[state.examPaper] && paperKeys.length) state.examPaper = paperKeys[0];
+    var imgs = ex.papers[state.examPaper] || [];
+    var curPage = Math.max(1, Math.min(state.examPage, imgs.length || 1));
+    var curImg = imgs[curPage - 1] || '';
+
+    var h = '<div class="exam-view-head">' +
+      '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<button type="button" class="pill ghost small" data-eact="back">' + esc(t('backCatalog')) + '</button>' +
+      '<span class="lv" data-level="' + esc(ex.level) + '">' + esc(ex.level) + '</span>' +
+      '<h2 style="margin:0">' + esc(ex.id) + ' · ' + esc(ex.period) + '</h2>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button type="button" class="pill small" data-eact="grade">' + esc(t('gradeExam')) + '</button>' +
+      '<button type="button" class="pill ghost small" data-eact="reset">' + esc(t('resetExam')) + '</button>' +
+      '</div></div>';
+
+    h += '<div class="exam-upsell">' +
+      '<span class="tiny">' + esc(t('examUpsellBar')) + '</span>' +
+      '<a class="pill ghost small" href="' + CLOUD_URL + '/exam/' + esc(ex.id) + '" target="_blank" rel="noopener">' + esc(t('openCloudExam')) + '</a>' +
+      '</div>';
+
+    if (state.examGraded) {
+      var rightAll = 0;
+      ex.questions.forEach(function (q, idx) {
+        if (ansMap[idx] === q.a) rightAll++;
+      });
+      h += '<div class="score-hero">' +
+        '<div><b>' + esc(t('examScoreLabel')) + ':</b> <span class="mono" style="font-size:1.35rem;color:var(--green)">' + rightAll + ' / ' + ex.questions.length + '</span></div>' +
+        '<a class="pill small" href="' + CLOUD_URL + '/exam/' + esc(ex.id) + '" target="_blank" rel="noopener">' + esc(t('openCloudExam')) + '</a>' +
+        '</div>';
+    }
+
+    h += '<div class="sec-tabs">' + secs.map(function (s, idx) {
+      return '<button type="button" class="chip ' + (idx === secIdx ? 'on' : '') + '" data-eact="sec" data-i="' + idx + '">' +
+        esc(s.title) + ' (' + s.count + ')</button>';
+    }).join('') + '</div>';
+
+    h += '<div class="exam-layout"><div class="exam-qs">';
+    h += slice.map(function (q, localIdx) {
+      var globalIdx = start + localIdx;
+      var picked = Object.prototype.hasOwnProperty.call(ansMap, globalIdx) ? ansMap[globalIdx] : null;
+      return '<div class="qcard"><div class="qcard-head">' +
+        '<span class="qno mono">Q' + esc(q.n) + '</span>' +
+        (q.page ? '<button type="button" class="chip" style="min-height:26px;padding:2px 9px;font-size:12px" data-eact="jumpPage" data-p="' + q.page + '">P.' + q.page + '</button>' : '') +
+        '</div>' +
+        (q.prompt ? '<p class="qprompt">' + formatPrompt(q.prompt, q.ul) + '</p>' : '<p class="qprompt muted tiny">' + esc(t('pageMissing')) + '</p>') +
+        '<div class="qopts">' + (q.options || []).map(function (opt, oi) {
+          var cls = 'qopt';
+          if (state.examGraded) {
+            if (oi === q.a) cls += ' ok';
+            else if (picked === oi) cls += ' bad';
+          } else if (picked === oi) {
+            cls += ' sel';
+          }
+          return '<button type="button" class="' + cls + '" data-eact="pick" data-gi="' + globalIdx + '" data-oi="' + oi + '">' +
+            '<span class="mono">' + (oi + 1) + '.</span> ' + esc(opt) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    h += '</div>';
+
+    h += '<aside class="scan-panel"><div class="scan-toolbar">' +
+      '<b>' + esc(t('scanLabel')) + '</b>' +
+      '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
+      (paperKeys.length > 1 ? paperKeys.map(function (pk) {
+        return '<button type="button" class="chip ' + (pk === state.examPaper ? 'on' : '') + '" style="min-height:28px;padding:2px 9px" data-eact="paper" data-pk="' + esc(pk) + '">' + esc(pk) + '</button>';
+      }).join('') : '') +
+      '<button type="button" class="chip" style="min-height:28px;padding:2px 9px" data-eact="prevPage">' + esc(t('prevPage')) + '</button>' +
+      '<span class="mono tiny">' + curPage + ' / ' + (imgs.length || 1) + '</span>' +
+      '<button type="button" class="chip" style="min-height:28px;padding:2px 9px" data-eact="nextPage">' + esc(t('nextPage')) + '</button>' +
+      '</div></div>' +
+      (curImg ? '<img class="scan-img" src="' + esc(curImg) + '" alt="Exam page ' + curPage + '">' : '') +
+      '</aside></div>';
+
+    document.getElementById('main').innerHTML = h;
+  }
+
   function renderAll() {
     renderTopbar();
     if (state.view === 'catalog') renderCatalog();
+    else if (state.view === 'exam') renderExam();
     else if (state.view === 'mistakes') renderMistakes();
     else if (state.view === 'custom') renderCustom();
     renderFooter();
@@ -588,6 +728,11 @@
       if (act === 'toggleLang') {
         state.lang = state.lang === 'zh' ? 'en' : 'zh';
         try { localStorage.setItem(LS_LANG, state.lang); } catch (e) {}
+        renderAll();
+        return;
+      }
+      if (act === 'toggleOnlyOpen') {
+        state.onlyOpen = !state.onlyOpen;
         renderAll();
         return;
       }
@@ -621,9 +766,67 @@
     var ex = ev.target.closest('[data-exam]');
     if (ex) {
       var id = ex.getAttribute('data-exam');
+      if (OPEN_EXAMS[id]) {
+        state.activeExamId = id;
+        state.examSec = 0;
+        state.examPaper = 'paper0';
+        state.examPage = 1;
+        state.examGraded = false;
+        state.view = 'exam';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       var found = EXAMS.find(function (x) { return x.id === id; });
       if (found) openExamModal(found);
       return;
+    }
+    var eact = ev.target.closest('[data-eact]');
+    if (eact) {
+      var ea = eact.getAttribute('data-eact');
+      var curEx = OPEN_EXAMS[state.activeExamId];
+      if (ea === 'back') { state.view = 'catalog'; renderAll(); return; }
+      if (!curEx) return;
+      if (ea === 'sec') { state.examSec = Number(eact.getAttribute('data-i')); renderExam(); return; }
+      if (ea === 'paper') { state.examPaper = eact.getAttribute('data-pk'); state.examPage = 1; renderExam(); return; }
+      if (ea === 'prevPage') { state.examPage = Math.max(1, state.examPage - 1); renderExam(); return; }
+      if (ea === 'nextPage') {
+        var maxP = (curEx.papers[state.examPaper] || []).length || 1;
+        state.examPage = Math.min(maxP, state.examPage + 1);
+        renderExam();
+        return;
+      }
+      if (ea === 'jumpPage') {
+        state.examPage = Number(eact.getAttribute('data-p')) || 1;
+        renderExam();
+        return;
+      }
+      if (ea === 'pick') {
+        if (state.examGraded) return;
+        var gi = Number(eact.getAttribute('data-gi'));
+        var oi = Number(eact.getAttribute('data-oi'));
+        if (!state.examAnswers[curEx.id]) state.examAnswers[curEx.id] = {};
+        state.examAnswers[curEx.id][gi] = oi;
+        renderExam();
+        return;
+      }
+      if (ea === 'grade') {
+        state.examGraded = true;
+        var ansMap = state.examAnswers[curEx.id] || {};
+        curEx.questions.forEach(function (q, idx) {
+          if (Object.prototype.hasOwnProperty.call(ansMap, idx) && ansMap[idx] !== q.a && q.prompt) {
+            saveMistake(curEx.level, { q: q.prompt, o: q.options, a: q.a }, ansMap[idx]);
+          }
+        });
+        renderAll();
+        return;
+      }
+      if (ea === 'reset') {
+        state.examAnswers[curEx.id] = {};
+        state.examGraded = false;
+        renderExam();
+        return;
+      }
     }
     var mact = ev.target.closest('[data-mact]');
     if (mact) {
